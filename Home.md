@@ -40,7 +40,8 @@ Ikazuchi MIPS subset
 #### コア命令2
 | 命令             | 動作        | 形式 | コード                                    |
 |:-----------------|:--------------|:---|:-----------------------------------------|
-| sll $d, $t, h   | $d = $t << h  | R | `0000 00ss ssst tttt dddd dhhh hh00 0000` |
+| sll $d, $t, h   | $d = $t << h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0000` |
+| srl $d, $t, h   | $d = $t >> h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0010` |
 | (j target)        | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
 | jal target      | R31 = PC; PC = target | J | `0000 11ii iiii iiii iiii iiii iiii iiii` |
 
