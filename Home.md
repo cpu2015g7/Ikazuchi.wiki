@@ -38,6 +38,8 @@ Ikazuchi MIPS subset
 | beq $t, $s, imm | if($t == s) PC += (imm<<2) + 4; else PC += 4 | I | `0010 00ss ssst tttt iiii iiii iiii iiii` |
 
 #### コア命令2
+| 命令             | 動作        | 形式 | コード                                    |
+|:-----------------|:--------------|:---|:-----------------------------------------|
 | sll $d, $t, h   | $d = $t << h  | R | `0000 00ss ssst tttt dddd dhhh hh00 0000` |
 | (j target)        | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
 | jal target      | R31 = PC; PC = target | J | `0000 11ii iiii iiii iiii iiii iiii iiii` |
