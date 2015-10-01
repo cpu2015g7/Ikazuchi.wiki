@@ -1,6 +1,5 @@
-Welcome to the Ikazuchi wiki!
 # アーキテクチャ
-MIPS subset
+Ikazuchi MIPS subset
 
 # データフォーマット
 - ワード(32bit)
@@ -25,7 +24,7 @@ MIPS subset
 
 # アドレッシングモード
  - ディスプレースメント付きレジスタ間接
-  - lw $rt, N($rs)
+  - lw $rt, offset($rs)
 
 # 命令セット
 #### コア命令
@@ -33,8 +32,8 @@ MIPS subset
 |:-----------------|:--------------|:---|:-----------------------------------------|
 | add $d, $s, $t   | $d = $s + $t  | R | `0000 00ss ssst tttt dddd d000 0010 0000` |
 | addi $t, $s, imm | $t = $s + imm | I | `0010 00ss ssst tttt iiii iiii iiii iiii` |
-- sw (store word)
-- lw (load word)
+| sw $t, offset($s) | M[$s + offset] = $t | I | `1010 11ss ssst tttt iiii iiii iiii iiii` |
+| lw $t, offset($s) | $t = M[$s + offset] | I | `1000 11ss ssst tttt iiii iiii iiii iiii` |
 - slt (set less than)
 - beq (branch equal)
 
@@ -47,3 +46,6 @@ MIPS subset
 | 命令             | 動作        | 形式 | コード                                    |
 |:-----------------|:--------------|:---|:-----------------------------------------|
 | rsb $s           | $s の下位8bitを出力 | I | `1111 11ss sss0 0000 0000 0000 0000 0000` |
+
+# リンク
+http://is2015.hermite.jp/w/index.php/CPU%E5%AE%9F%E9%A8%937%E7%8F%AD
