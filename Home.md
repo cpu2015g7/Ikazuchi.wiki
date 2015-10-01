@@ -34,13 +34,13 @@ Ikazuchi MIPS subset
 | addi $t, $s, imm | $t = $s + imm | I | `0010 00ss ssst tttt iiii iiii iiii iiii` |
 | sw $t, offset($s) | M[$s + offset] = $t | I | `1010 11ss ssst tttt iiii iiii iiii iiii` |
 | lw $t, offset($s) | $t = M[$s + offset] | I | `1000 11ss ssst tttt iiii iiii iiii iiii` |
-- slt (set less than)
-- beq (branch equal)
+| slt $d, $s, $t   | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1010` |
+| beq $t, $s, imm | if($t == s) PC += (imm<<2) + 4; else PC += 4 | I | `0010 00ss ssst tttt iiii iiii iiii iiii` |
 
 #### コア命令2
-- sll
-- j (jump)
-- jal (jump and link)
+| sll $d, $t, h   | $d = $t << h  | R | `0000 00ss ssst tttt dddd dhhh hh00 0000` |
+| (j target)        | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
+| jal target      | R31 = PC; PC = target | J | `0000 11ii iiii iiii iiii iiii iiii iiii` |
 
 #### 特殊命令
 | 命令             | 動作        | 形式 | コード                                    |
