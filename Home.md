@@ -42,7 +42,8 @@ Ikazuchi MIPS subset
 |:-----------------|:--------------|:---|:-----------------------------------------|
 | sll $d, $t, h   | $d = $t << h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0000` |
 | srl $d, $t, h   | $d = $t >> h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0010` |
-| (j target)        | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
+| (j target)      | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
+| jr $s           | PC = $s       | R | `0000 00ss sss0 0000 0000 0000 0000 1000` |
 | jal target      | R31 = PC; PC = target | J | `0000 11ii iiii iiii iiii iiii iiii iiii` |
 
 #### 特殊命令
