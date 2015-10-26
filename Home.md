@@ -32,6 +32,7 @@ Ikazuchi MIPS subset
 |:-----------------|:--------------|:---|:-----------------------------------------|
 | add $d, $s, $t   | $d = $s + $t  | R | `0000 00ss ssst tttt dddd d000 0010 0000` |
 | addi $t, $s, imm | $t = $s + imm | I | `0011 00ss ssst tttt iiii iiii iiii iiii` |
+| sub $d, $s, $t   | $d = $s - $t  | R | `0000 00ss ssst tttt dddd d000 0010 0010` |
 | sw $t, offset($s) | M[$s + offset] = $t | I | `1010 11ss ssst tttt iiii iiii iiii iiii` |
 | lw $t, offset($s) | $t = M[$s + offset] | I | `1000 11ss ssst tttt iiii iiii iiii iiii` |
 | slt $d, $s, $t   | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1010` |
