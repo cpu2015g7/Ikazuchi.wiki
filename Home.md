@@ -62,7 +62,7 @@ Ikazuchi MIPS subset
 | fmul $d, $s, $t | $d = $s * $t  | R | `0010 11ss ssst tttt dddd d000 0000 0010` |
 | finv $d, $s     | $d = 1. / $s  | R | `0010 11ss sss0 0000 dddd d000 0000 0011` |
 | f2i  $d, $s     | $d = floor($s)| R | `0010 11ss sss0 0000 dddd d000 0000 1000` |
-| fsqrt  $d, $s   | $d = floor($s)| R | `0010 11ss sss0 0000 dddd d000 0001 1000` |
+| fsqrt  $d, $s   | $d = sqrt($s)| R | `0010 11ss sss0 0000 dddd d000 0001 1000` |
 
 
 # リンク
