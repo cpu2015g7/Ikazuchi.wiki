@@ -36,6 +36,7 @@ Ikazuchi MIPS subset
 | lw $t, offset($s) | $t = M[$s + offset] | I | `1000 11ss ssst tttt iiii iiii iiii iiii` |
 | slt $d, $s, $t   | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1010` |
 | beq $t, $s, imm | if($t == s) PC += (imm<<2) + 4; else PC += 4 | I | `0001 00ss ssst tttt iiii iiii iiii iiii` |
+| fslt $d, $s, $t  | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1011` |
 
 #### コア命令2
 | 命令             | 動作        | 形式 | コード                                    |
@@ -53,11 +54,11 @@ Ikazuchi MIPS subset
 | rrb $t           | $t の下位8bitに入力(コード未定) | I | `1111 10-- ---t tttt ---- ---- ---- ----` |
 
 #### 浮動小数点数命令
-- fadd
-- fmul
-- finv
-- fcmp
-- fbclt
+| 命令             | 動作        | 形式 | コード                                    |
+| fadd $d, $s, $t   | $d = $s + $t  | R | `0010 11ss ssst tttt dddd d000 0010 0000` |
+| fmul $d, $s, $t   | $d = $s * $t  | R | `0010 11ss ssst tttt dddd d000 0100 0000` |
+| finv $d, $s   | $d = 1. / $s  | R | `0010 11ss sss0 0000 dddd d000 0000 0000` |
+| f2i $d, $s
 
 
 
