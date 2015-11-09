@@ -7,20 +7,19 @@ Ikazuchi MIPS subset
 
 # レジスタ
 - レジスタは32個
+- 浮動小数点数レジスタと共用
  - $zero (定数の 0)
  - $at
  - $v0-$v1
- - $ao-$a3 (関数の引数)
+ - $ao-$a3
  - $t0-$t7
- - $s0-$s7 (呼び出し間で保存する)
+ - $s0-$s7
  - $t8-$t9
- - $k0-$k1 (使わない(OSカーネル用))
+ - $k0-$k1
  - $gp
  - $sp (スタックポインタ)
- - $fp (フレームポインタ)
+ - $fp
  - $ra (戻りアドレス)
-- 浮動小数点数レジスタは32個
- - $f0-f31
 
 # アドレッシングモード
  - ディスプレースメント付きレジスタ間接
@@ -38,7 +37,9 @@ Ikazuchi MIPS subset
 | lw $t, offset($s) | $t = M[$s + offset] | I | `1000 11ss ssst tttt iiii iiii iiii iiii` |
 | slt $d, $s, $t   | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1010` |
 | beq $t, $s, imm | if($t == s) PC += (imm<<2) + 4; else PC += 4 | I | `0001 00ss ssst tttt iiii iiii iiii iiii` |
+| bne $t, $s, imm | if($t != s) PC += (imm<<2) + 4; else PC += 4 | I | `0001 01ss ssst tttt iiii iiii iiii iiii` |
 | fslt $d, $s, $t  | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1011` |
+| fneg $d, $s      | $d = -$s             | R | `0000 00ss sss0 0000 dddd d000 0010 1100` |
 
 #### コア命令2
 | 命令             | 動作        | 形式 | コード                                    |
