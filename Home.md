@@ -40,13 +40,16 @@ Ikazuchi MIPS subset
 | bne $t, $s, imm | if($t != s) PC += (imm<<2) + 4; else PC += 4 | I | `0001 01ss ssst tttt iiii iiii iiii iiii` |
 | fslt $d, $s, $t  | $d = $s < $t ? 1 : 0 | R | `0000 00ss ssst tttt dddd d000 0010 1011` |
 | fneg $d, $s      | $d = -$s             | R | `0000 00ss sss0 0000 dddd d000 0010 1100` |
+| f2i  $d, $s     | $d = f2i($s)  | R | `0010 11ss sss0 0000 dddd d000 0010 1101` |
+| i2f  $d, $s     | $d = i2f($s)  | R | `0010 11ss sss0 0000 dddd d000 0010 1110` |
+| flr  $d, $s     | $d = floor($s)| R | `0010 11ss sss0 0000 dddd d000 0010 1111` |
 
 #### コア命令2
 | 命令             | 動作        | 形式 | コード                                    |
 |:-----------------|:--------------|:---|:-----------------------------------------|
 | sll $d, $t, h   | $d = $t << h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0000` |
 | srl $d, $t, h   | $d = $t >> h  | R | `0000 00-- ---t tttt dddd dhhh hh00 0010` |
-| (j target)      | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
+| j target        | PC = target   | J | `0000 10ii iiii iiii iiii iiii iiii iiii` |
 | jr $s           | PC = $s       | R | `0000 00ss sss0 0000 0000 0000 0000 1000` |
 | jal target      | R31 = PC; PC = target | J | `0000 11ii iiii iiii iiii iiii iiii iiii` |
 
@@ -62,7 +65,6 @@ Ikazuchi MIPS subset
 | fadd $d, $s, $t | $d = $s + $t  | R | `0010 11ss ssst tttt dddd d000 0010 0000` |
 | fmul $d, $s, $t | $d = $s * $t  | R | `0010 11ss ssst tttt dddd d000 0000 0010` |
 | finv $d, $s     | $d = 1. / $s  | R | `0010 11ss sss0 0000 dddd d000 0000 0011` |
-| f2i  $d, $s     | $d = floor($s)| R | `0010 11ss sss0 0000 dddd d000 0000 1000` |
 | fsqrt  $d, $s   | $d = sqrt($s)| R | `0010 11ss sss0 0000 dddd d000 0001 1000` |
 
 
